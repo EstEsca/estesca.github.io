@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 테마 받기 (PaperMod)
-        run: git clone --depth 1 https://github.com/adityatoshniwal/hugo-PaperMod themes/PaperMod
+        run: git clone --depth 1 https://github.com/adityatelange/hugo-PaperMod themes/PaperMod
       - uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: latest

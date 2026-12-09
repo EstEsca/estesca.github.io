@@ -1,0 +1,3 @@
+/* 모식도(*.drawio.svg)는 흰 바탕 한 장으로 그림. 다크 모드에서는 반전해 어두운 바탕 · 밝은 글자로 보이게 함.
+   hue-rotate 로 색상(파랑 등)은 제자리로 돌림. 색 고르는 법은 ue-tech-notes 의 BLOG.md «모식도 색». */
+[data-theme="dark"] img[src$=".drawio.svg"] { filter: invert(.9) hue-rotate(180deg); }

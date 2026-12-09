@@ -1,0 +1,10 @@
+{{- /* 글 안에 웹 예제 끼우기: {{< demo "color-range" >}}
+     글 번들의 demo/<이름>.js 를 불러 <이름>-demo 요소를 그린다. 원본은 ue-tech-notes 의 posts/<글>/demo/ */ -}}
+{{- $name := .Get 0 -}}
+{{- $js := .Page.Resources.Get (printf "demo/%s.js" $name) -}}
+{{- if not $js -}}{{- errorf "demo: %s 에 demo/%s.js 가 없음" .Page.File.Path $name -}}{{- end -}}
+<div class="demo-embed" style="margin:1.5rem 0">
+{{ printf "<%s-demo lang=%q></%s-demo>" $name (.Page.Language.Lang | default "ko") $name | safeHTML }}
+<noscript>이 예제는 JavaScript 가 켜져 있어야 보입니다.</noscript>
+</div>
+<script type="module" src="{{ $js.RelPermalink }}"></script>

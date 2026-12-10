@@ -1,5 +1,5 @@
 baseURL = "https://estesca.github.io/"
-languageCode = "ko-kr"
+locale = "ko-kr"
 defaultContentLanguage = "ko"
 hasCJKLanguage = true
 title = "UE Tech Notes"
@@ -10,7 +10,9 @@ enableRobotsTXT = true
   description = "언리얼 엔진 실무 노하우 — 증상 · 원인 · 해결 · 비용"
   ShowReadingTime = true
   ShowCodeCopyButtons = true
-  ShowToc = false
+  ShowToc = true
+  TocOpen = true
+  ShowPostNavLinks = true
   defaultTheme = "auto"
 
 [menu]

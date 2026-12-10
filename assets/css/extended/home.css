@@ -1,0 +1,12 @@
+/* 첫 화면 목록(layouts/home.html): 한 줄에 날짜 · 제목 */
+.idx-cat { font-size: var(--s-cat, 18px); font-family: var(--f-head, inherit); font-weight: 700; color: var(--primary); margin: 40px 0 6px; padding-bottom: 6px; border-bottom: 1px solid var(--primary); }
+.idx-row { display: flex; gap: 18px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.idx-row time { flex: none; width: 6.2em; font-size: var(--s-meta, 13px); color: var(--secondary); font-variant-numeric: tabular-nums; }
+.idx-row span { font-size: var(--s-list, 17px); }
+.idx-row:hover span { text-decoration: underline; text-underline-offset: .3rem; }
+
+/* 발행 전(초안) 표시 — 로컬 미리보기에서만 보임. 테마의 연필 아이콘 대신 글자로 */
+.idx-draft { font-size: var(--s-meta, 13px); color: var(--secondary); }
+.entry-hint[title="Draft"] svg { display: none; }
+.entry-hint[title="Draft"]::after { content: "(발행 전)"; font-size: var(--s-meta, 13px); font-weight: 400; white-space: nowrap; }
+.entry-hint-parent { justify-content: flex-start; align-items: baseline; gap: .4em; }

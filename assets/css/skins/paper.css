@@ -1,0 +1,17 @@
+/* «논문» 스킨: 가운데 머리, 겹줄, 절 번호, 위아래 굵은 선의 표 */
+.header-nav { flex-direction: column; align-items: center; border-bottom: 3px double var(--primary); line-height: 1.9; padding-bottom: 8px; }
+.header-nav .logo, .header-nav .menu { justify-content: center; }
+.post-header, .page-header { text-align: center; }
+.post-header .post-meta { justify-content: center; }
+
+.post-content { counter-reset: sec; }
+.post-content h2::before { counter-increment: sec; content: counter(sec) ". "; }
+
+.md-content table:not(.highlight table) { border-block: 2px solid var(--primary); }
+.md-content table th { border-bottom: 1px solid var(--primary); }
+.md-content table:not(.highlight table, .gist .highlight) td { border: 0; }
+
+.md-content .highlight:not(table), .md-content pre code { background: none !important; }
+.md-content .highlight:not(table), .md-content > pre { border-block: 1px solid var(--border); }
+.post-header .post-title { justify-content: center; align-items: center; gap: .4em; }
+.toc { font-size: calc(var(--s-body) * .9); }

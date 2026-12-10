@@ -1,0 +1,52 @@
+/* 모든 스킨의 바탕(= «노트» 스킨). 값은 extend_head.html 이 넣는 변수를 씀 */
+:root {
+  --theme: #fbfbf9; --entry: #fbfbf9; --primary: #1b1b1a; --content: #1b1b1a; --secondary: #6d6d68;
+  --tertiary: #dcdcd6; --border: #dcdcd6; --code-bg: #f0f0ec; --code-block-bg: #f0f0ec; --radius: 0px;
+}
+:root[data-theme="dark"] {
+  --theme: #161615; --entry: #161615; --primary: #dededa; --content: #dededa; --secondary: #92928c;
+  --tertiary: #33332f; --border: #33332f; --code-bg: #222220; --code-block-bg: #222220;
+}
+body, .list, [data-theme="dark"] .list { background: var(--theme); }
+body { font-family: var(--f-body); letter-spacing: var(--s-ls); word-break: keep-all; overflow-wrap: anywhere; }
+
+.header-nav { max-width: var(--main-width); border-bottom: 1px solid var(--primary); line-height: 2.6; padding-top: 10px; }
+.logo a { font-size: var(--s-site); font-family: var(--f-head); color: var(--secondary); }
+.menu a { font-size: var(--s-menu); }
+
+.post-title, .page-header h1, .post-content h1, .post-content h2, .post-content h3, .post-content h4 { font-family: var(--f-head); line-height: 1.35; }
+.post-title { font-size: var(--s-h1); }
+.page-header h1 { font-size: var(--s-h1); }
+.post-meta { font-size: var(--s-meta); }
+.post-content { font-size: var(--s-body); line-height: var(--s-lh); }
+.post-content h2 { font-size: var(--s-h2); margin: 2em 0 .7em; }
+.post-content h3, .post-content h4 { font-size: calc(var(--s-body) * 1.15); margin: 1.8em 0 .5em; }
+.md-content p:not(:last-child), .md-content ul:not(:last-child), .md-content ol:not(:last-child),
+.md-content dl:not(:last-child), .md-content figure:not(:last-child) { margin-bottom: var(--s-gap); }
+.md-content a:not(.anchor) { color: var(--accent); }
+.md-content blockquote { border-inline-start: 2px solid var(--border); color: var(--secondary); }
+.md-content hr { height: 1px; background: var(--border); }
+.md-content dt { width: 100%; } .md-content dd { width: 100%; padding-inline-start: 1.4em; }
+.md-content img { border-radius: 0; }
+
+/* 코드: 밝은 바탕 · 어두운 바탕 모두에서 읽히게 색을 다시 정함 */
+.post-content code { font-family: var(--f-code); font-size: .88em; }
+.md-content .highlight:not(table) { background: var(--code-block-bg) !important; }
+.md-content pre code { font-family: var(--f-code); font-size: var(--s-code); line-height: 1.55; color: var(--content); background: var(--code-block-bg) !important; padding: 14px 16px; }
+.post-content .chroma, .post-content .chroma span { color: inherit; background-color: transparent; font-style: normal; font-weight: 400; }
+.post-content .chroma :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.nt,.na) { color: #7c3aed; }
+.post-content .chroma :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.nb) { color: #0e7490; }
+.post-content .chroma :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss,.gi) { color: #15803d; }
+.post-content .chroma :is(.c,.ch,.cm,.c1,.cs,.cp,.cpf) { color: var(--secondary); }
+.post-content .chroma .gd { color: #b91c1c; }
+[data-theme="dark"] .post-content .chroma :is(.k,.kc,.kd,.kn,.kp,.kr,.kt,.nt,.na) { color: #c4b5fd; }
+[data-theme="dark"] .post-content .chroma :is(.m,.mb,.mf,.mh,.mi,.mo,.il,.nb) { color: #67e8f9; }
+[data-theme="dark"] .post-content .chroma :is(.s,.sa,.sb,.sc,.dl,.sd,.s2,.se,.sh,.si,.sx,.sr,.s1,.ss,.gi) { color: #86efac; }
+[data-theme="dark"] .post-content .chroma .gd { color: #fca5a5; }
+
+.md-content table:not(.highlight table) { display: table; width: 100%; border-collapse: collapse; font-size: .92em; font-variant-numeric: tabular-nums; }
+.md-content table th, .md-content table:not(.highlight table, .gist .highlight) td { border: 0; border-bottom: 1px solid var(--border); }
+.md-content table th { border-bottom: 2px solid var(--primary); }
+
+details.toc, [data-theme="dark"] details.toc { background: none; border: 0; border-block: 1px solid var(--border); }
+.post-tags a, .paginav { background: none; }

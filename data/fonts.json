@@ -1,0 +1,14 @@
+{
+  "Noto Serif KR": {"kind": "text", "stack": "'Noto Serif KR', serif", "css": "https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap"},
+  "Noto Sans KR": {"kind": "text", "stack": "'Noto Sans KR', sans-serif", "css": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap"},
+  "Pretendard": {"kind": "text", "stack": "'Pretendard Variable', sans-serif", "css": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"},
+  "IBM Plex Sans KR": {"kind": "text", "stack": "'IBM Plex Sans KR', sans-serif", "css": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap"},
+  "고운바탕": {"kind": "text", "stack": "'Gowun Batang', serif", "css": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap"},
+  "나눔명조": {"kind": "text", "stack": "'Nanum Myeongjo', serif", "css": "https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap"},
+  "Hahmlet": {"kind": "text", "stack": "'Hahmlet', serif", "css": "https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;700&display=swap"},
+  "시스템": {"kind": "text", "stack": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", "css": ""},
+  "D2Coding": {"kind": "code", "stack": "'D2Coding', monospace", "css": "https://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css"},
+  "JetBrains Mono": {"kind": "code", "stack": "'JetBrains Mono', monospace", "css": "https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"},
+  "IBM Plex Mono": {"kind": "code", "stack": "'IBM Plex Mono', monospace", "css": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap"},
+  "Consolas": {"kind": "code", "stack": "Consolas, monospace", "css": ""}
+}

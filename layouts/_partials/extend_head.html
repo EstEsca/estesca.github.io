@@ -1,0 +1,16 @@
+{{- /* 스킨: data/skin.json(값) + data/fonts.json(글꼴) + assets/css/skins/(모양). 관리자 페이지(ue-tech-notes/admin.cmd)가 skin.json 을 고침 */ -}}
+{{- $s := hugo.Data.skin -}}
+{{- if and $s (ne $s.skin "default") -}}
+  {{- $body := index hugo.Data.fonts $s.bodyFont -}}
+  {{- $head := index hugo.Data.fonts $s.headFont -}}
+  {{- $code := index hugo.Data.fonts $s.codeFont -}}
+  {{- range uniq (slice $body.css $head.css $code.css) }}{{ with . }}
+<link rel="stylesheet" href="{{ . }}">
+  {{- end }}{{ end }}
+  {{- $vars := printf ":root{--f-body:%s;--f-head:%s;--f-code:%s;--s-body:%vpx;--s-lh:%v;--s-ls:%vem;--s-gap:%vem;--main-width:%vpx;--s-h1:%vpx;--s-h2:%vpx;--s-list:%vpx;--s-meta:%vpx;--s-code:%vpx;--s-site:%vpx;--s-menu:%vpx;--s-cat:%vpx;--accent:%s}:root[data-theme=dark]{--accent:%s}" $body.stack $head.stack $code.stack $s.body $s.lh $s.ls $s.gap (add $s.width 48) $s.h1 $s.h2 $s.list $s.meta $s.code $s.site ($s.menu | default 17) ($s.cat | default 18) $s.accent $s.accentDark }}
+{{ printf "<style>%s</style>" $vars | safeHTML }}
+  {{- $css := slice (resources.Get "css/skins/base.css") -}}
+  {{- with resources.Get (printf "css/skins/%s.css" $s.skin) }}{{ $css = $css | append . }}{{ end -}}
+  {{- $bundle := $css | resources.Concat "css/skin.css" | resources.Minify | fingerprint }}
+<link rel="stylesheet" href="{{ $bundle.RelPermalink }}">
+{{- end -}}

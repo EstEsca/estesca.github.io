@@ -1,0 +1,22 @@
+{
+  "skin": "paper",
+  "home": "category",
+  "bodyFont": "Noto Serif KR",
+  "headFont": "Noto Serif KR",
+  "codeFont": "D2Coding",
+  "body": 16,
+  "lh": 1.85,
+  "ls": -0.01,
+  "gap": 1.1,
+  "width": 680,
+  "h1": 28,
+  "h2": 20,
+  "list": 17,
+  "meta": 13,
+  "code": 14.5,
+  "site": 31,
+  "menu": 15.5,
+  "cat": 21,
+  "accent": "#7f1d1d",
+  "accentDark": "#fca5a5"
+}

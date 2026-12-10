@@ -1,0 +1,21 @@
+{{- define "main" }}
+{{- /* 첫 화면. skin.json 의 home: category(분류별 묶음) | recent(최신순) */ -}}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- if eq (hugo.Data.skin.home | default "category") "recent" }}
+  {{- range $posts.ByDate.Reverse }}
+<a class="idx-row" href="{{ .RelPermalink }}"><time>{{ .Date.Format "2006.01.02" }}</time><span>{{ .Title }}{{ if .Draft }} <small class="idx-draft">(발행 전)</small>{{ end }}</span></a>
+  {{- end }}
+{{- else }}
+  {{- $names := slice }}
+  {{- range $posts }}{{ $names = $names | append (index (.Params.categories | default (slice "기타")) 0) }}{{ end }}
+  {{- range sort (uniq $names) }}
+    {{- $name := . }}
+<h2 class="idx-cat">{{ $name }}</h2>
+    {{- range $posts.ByDate.Reverse }}
+      {{- if eq (index (.Params.categories | default (slice "기타")) 0) $name }}
+<a class="idx-row" href="{{ .RelPermalink }}"><time>{{ .Date.Format "2006.01.02" }}</time><span>{{ .Title }}{{ if .Draft }} <small class="idx-draft">(발행 전)</small>{{ end }}</span></a>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- end }}

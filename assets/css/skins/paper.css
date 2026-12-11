@@ -5,7 +5,9 @@
 .post-header .post-meta { justify-content: center; }
 
 .post-content { counter-reset: sec; }
+.post-content h2 { counter-reset: sub; }
 .post-content h2::before { counter-increment: sec; content: counter(sec) ". "; }
+.post-content h3::before { counter-increment: sub; content: counter(sec) "." counter(sub) " "; }
 
 .md-content table:not(.highlight table) { border-block: 2px solid var(--primary); }
 .md-content table th { border-bottom: 1px solid var(--primary); }

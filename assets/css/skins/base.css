@@ -19,8 +19,10 @@ body { font-family: var(--f-body); letter-spacing: var(--s-ls); word-break: keep
 .page-header h1 { font-size: var(--s-h1); }
 .post-meta { font-size: var(--s-meta); }
 .post-content { font-size: var(--s-body); line-height: var(--s-lh); }
-.post-content h2 { font-size: var(--s-h2); margin: 2em 0 .7em; }
-.post-content h3, .post-content h4 { font-size: calc(var(--s-body) * 1.15); margin: 1.8em 0 .5em; }
+.post-content h2 { font-size: var(--s-h2); margin: 2.8em 0 .9em; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
+.post-content h3 { font-size: calc(var(--s-body) * 1.12); margin: 2.2em 0 .5em; }
+.post-content h4 { font-size: var(--s-body); color: var(--secondary); margin: 1.6em 0 .4em; }
+.post-content h2 + h3 { margin-top: 1.2em; }
 .md-content p:not(:last-child), .md-content ul:not(:last-child), .md-content ol:not(:last-child),
 .md-content dl:not(:last-child), .md-content figure:not(:last-child) { margin-bottom: var(--s-gap); }
 .md-content a:not(.anchor) { color: var(--accent); }

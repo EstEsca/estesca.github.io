@@ -74,9 +74,9 @@ function rampImage() {
 }
 
 const CSS = `
-:host{--bg:#fff;--ink:#111;--mut:#6b7280;--line:#e5e7eb;--fill:#f3f4f6;--acc:#2563eb;--warn:#dc2626;
+:host{--bg:#fff;--ink:#111;--mut:#6b7280;--line:#e5e7eb;--fill:#f3f4f6;--acc:#7f1d1d;--warn:#dc2626;
   display:block;container-type:inline-size;color:var(--ink);font-size:14px;line-height:1.45;font-family:var(--crd-font)}
-:host([dark]){--bg:#15171c;--ink:#e5e7eb;--mut:#9ca3af;--line:#30343c;--fill:#22252c;--acc:#60a5fa;--warn:#f87171}
+:host([dark]){--bg:#15171c;--ink:#e5e7eb;--mut:#9ca3af;--line:#30343c;--fill:#22252c;--acc:#c9776f;--warn:#f87171}
 *{box-sizing:border-box;min-width:0}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;margin:0 0 16px}
 .tools{display:flex;gap:12px}

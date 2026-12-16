@@ -14,6 +14,14 @@ enableRobotsTXT = true
   TocOpen = true
   ShowPostNavLinks = true
   defaultTheme = "auto"
+  comments = true
+
+  # 댓글(giscus). categoryId 는 저장소에 Discussions 를 켜고 giscus 앱을 설치한 뒤 채움
+  [params.giscus]
+    repo = "EstEsca/estesca.github.io"
+    repoId = "R_kgDONDMVwQ"
+    category = "Announcements"
+    categoryId = "DIC_kwDONDMVwc4DNlNF"
 
 [menu]
   [[menu.main]]

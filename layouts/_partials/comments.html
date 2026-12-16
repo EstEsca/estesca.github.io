@@ -1,0 +1,37 @@
+{{- /* 댓글: giscus(GitHub Discussions). 값은 hugo.toml [params.giscus]. categoryId 가 비어 있으면 아무것도 그리지 않음 */ -}}
+{{- with site.Params.giscus -}}
+{{- if and .repoId .categoryId -}}
+<div class="giscus-wrap" style="margin-top: 3em"></div>
+<script>
+(function () {
+  var dark = function () { return document.documentElement.dataset.theme === "dark"; };
+  var s = document.createElement("script");
+  s.src = "https://giscus.app/client.js";
+  s.async = true;
+  s.crossOrigin = "anonymous";
+  var attrs = {
+    "data-repo": {{ .repo }},
+    "data-repo-id": {{ .repoId }},
+    "data-category": {{ .category }},
+    "data-category-id": {{ .categoryId }},
+    "data-mapping": "pathname",
+    "data-strict": "1",
+    "data-reactions-enabled": "1",
+    "data-emit-metadata": "0",
+    "data-input-position": "top",
+    "data-lang": "ko",
+    "data-loading": "lazy",
+    "data-theme": dark() ? "dark" : "light"
+  };
+  for (var k in attrs) s.setAttribute(k, attrs[k]);
+  document.querySelector(".giscus-wrap").appendChild(s);
+
+  // 블로그의 밝게/어둡게 전환을 댓글 창에도 따라 적용함
+  new MutationObserver(function () {
+    var f = document.querySelector("iframe.giscus-frame");
+    if (f) f.contentWindow.postMessage({ giscus: { setConfig: { theme: dark() ? "dark" : "light" } } }, "https://giscus.app");
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
+{{- end -}}
+{{- end -}}

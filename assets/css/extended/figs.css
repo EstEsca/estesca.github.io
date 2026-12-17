@@ -1,0 +1,10 @@
+/* 사진 여러 장을 나란히: 본문에 <div class="figs"> + <figure><img><figcaption> 를 씀(3 장이면 class="figs c3").
+   좁은 화면(560px 이하)에서는 한 단으로 쌓음. 쓰는 법은 ue-tech-notes 의 BLOG.md «사진 여러 장 나란히» */
+.post-content .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-block: 1.2em; }
+.post-content .figs.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.post-content .figs figure, .post-content .figs figure:not(:last-child) { margin: 0; }  /* 스킨의 figure 아래 여백을 지움 */
+.post-content .figs img { display: block; width: 100%; height: auto; margin: 0; }
+.post-content .figs figcaption { margin: .45em 0 0; font-size: .86em; line-height: 1.5; color: var(--secondary); text-align: start; }
+@media (max-width: 560px) {
+  .post-content .figs, .post-content .figs.c3 { grid-template-columns: 1fr; gap: 16px; }
+}

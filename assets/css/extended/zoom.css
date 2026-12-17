@@ -1,0 +1,15 @@
+/* 글 안 그림 · 반복 영상을 클릭하면 화면에 맞춰 크게 봄. 동작은 layouts/_partials/extend_footer.html.
+   --zoom-ratio(가로 ÷ 세로) · --zoom-max(가장 큰 폭)는 그림을 열 때 스크립트가 넣음 */
+.post-content .is-zoomable { cursor: zoom-in; }
+.zoom-view {
+  width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden; background: none; outline: none; cursor: zoom-out;
+}
+.zoom-view[open] { display: grid; place-items: center; }
+.zoom-view::backdrop { background: rgba(0, 0, 0, .88); }
+.zoom-view > * {
+  display: block; margin: 0; max-width: none; height: auto; aspect-ratio: var(--zoom-ratio);
+  width: min(96vw, 94vh * var(--zoom-ratio), var(--zoom-max, 100vw));
+}
+/* 뒤 글이 스크롤되지 않게 막고, 사라진 스크롤바 폭만큼 여백을 넣어 글이 밀리지 않게 함 */
+html:has(.zoom-view[open]) { overflow: hidden; padding-right: var(--zoom-gutter, 0); }

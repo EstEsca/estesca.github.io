@@ -22,3 +22,53 @@
   if (location.hash) afterScroll(function () { flash(decodeURIComponent(location.hash.slice(1))); });
 })();
 </script>
+{{- /* 글 안 그림 · 반복 영상을 클릭(또는 Enter)하면 화면에 맞춰 크게 봄. 다시 클릭하거나 Esc 로 닫음. 모양은 assets/css/extended/zoom.css.
+       링크가 걸린 그림과 웹 예제(.demo-embed)는 뺌 */ -}}
+{{- if .IsPage }}
+<script>
+(function () {
+  if (!window.HTMLDialogElement) return;
+  var items = [].filter.call(document.querySelectorAll(".post-content img, .post-content video"), function (el) {
+    return !el.closest("a, .demo-embed");
+  });
+  if (!items.length) return;
+
+  var view = document.createElement("dialog");
+  view.className = "zoom-view";
+  view.addEventListener("click", function () { view.close(); });
+  view.addEventListener("close", function () { view.textContent = ""; });
+  document.body.appendChild(view);
+
+  function open(el) {
+    var w = el.naturalWidth || el.videoWidth, h = el.naturalHeight || el.videoHeight;
+    if (!w || !h || view.open) return;  // 아직 못 불러온 그림
+    var big = document.createElement(el.tagName);
+    big.src = el.currentSrc || el.src;
+    if (el.tagName === "VIDEO") {
+      big.muted = big.loop = big.autoplay = big.playsInline = true;
+      big.currentTime = el.currentTime;
+    } else {
+      big.alt = el.alt;
+    }
+    big.style.setProperty("--zoom-ratio", w / h);
+    // 사진 · 영상은 원본의 두 배까지만 키움(더 키우면 뭉개짐). SVG 는 화면 끝까지
+    if (!/\.svg([?#]|$)/i.test(big.src)) big.style.setProperty("--zoom-max", w * 2 + "px");
+    view.setAttribute("aria-label", el.alt || el.getAttribute("aria-label") || "크게 보기");
+    view.appendChild(big);
+    var root = document.documentElement;
+    root.style.setProperty("--zoom-gutter", window.innerWidth - root.clientWidth + "px");
+    view.showModal();
+  }
+
+  items.forEach(function (el) {
+    el.classList.add("is-zoomable");
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    el.addEventListener("click", function () { open(el); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(el); }
+    });
+  });
+})();
+</script>
+{{- end }}

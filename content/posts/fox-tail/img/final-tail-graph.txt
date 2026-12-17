@@ -1,0 +1,31 @@
+최종 여우 꼬리 노드 순서 (프로덕션 ABP_FoxTail_Mio, 12-15 커맨들릿으로 읽음)
+
+ [AnimGraph]                                  공간            뼈에 하는 일
+ ─────────────────────────────────────────────────────────────────────────────
+ LocalRefPose                                 로컬            12본 모두 기본 자세(곧은 꼬리)
+   │
+ LocalToComponentSpace                        로컬 → 컴포넌트
+   │
+ RigidBody  ◄─ Alpha = PhysicsAmount          컴포넌트        바디 7개 시뮬레이션
+   │   물리 에셋 PHYS_FoxTail_Chain_RootShape                  Joint      : Kinematic(입력 자세를 따라감)
+   │   SimulationSpace = ComponentSpace                         J1·3·5·7·9·11 : Simulated(결과로 덮어씀)
+   │   WorldAlpha 0.7 · 속도/가속 상한 300·6·3000·60            J2·4·6·8·10   : 바디 없음(부모를 로컬 기본값으로 따라감)
+   │
+ ComponentToLocalSpace                        컴포넌트 → 로컬
+   │
+ Control Rig  CR_ChainHarmonicSway_Chain      로컬(리그 안)   12본 회전에 뒤에서 곱함
+   │   ◄─ SwayAmount · PlayRate · StartPos · CurlAmount · CurlDirection · CurlCurve
+   │   Begin → Time += dt × Speed
+   │        → ChainCurl (CR_FXLib)  R ← R · Q(말림)
+   │        → ChainSway (CR_FXLib)  R ← R · Q(흔들림)
+   │
+ Control Rig  CR_TailChainFit                 전역(리그 안)   12본 위치 · 조준을 곡선에 맞춤
+   │   ◄─ FitWeight
+   │   Get Transform ×7 (Joint, J1, J3, J5, J7, J9, J11 전역 위치)
+   │        → Spline From Points (BSpline, 3차, 양 끝 고정)
+   │        → Fit Chain on Spline Curve (Front, 표본 48, 주축 −Z)
+   │
+ Control Rig  CR_TailChainThickness           로컬(리그 안)   J1 ~ J11 Scale3D = (s, s, 1)
+   │   ◄─ TailThickness (EventGraph 가 MPC_FoxTailThickness 에서 읽음)
+   │
+ Output Pose

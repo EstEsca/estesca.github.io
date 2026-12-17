@@ -1,0 +1,30 @@
+{{- /* 글의 그림 문법 ![설명](img/x.png) 을 그림으로 그린다. 확장자가 mp4 · webm 이면
+     소리 없는 반복 영상(GIF 대신)으로 그린다 — 브라우저가 자동재생함. PaperMod 의 _markup/render-image.html 을 바탕으로 함 */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path }}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $src = .RelPermalink -}}
+    {{- with $u.RawQuery -}}
+      {{- $src = printf "%s?%s" $src . -}}
+    {{- end -}}
+    {{- with $u.Fragment -}}
+      {{- $src = printf "%s#%s" $src . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $ext := lower (path.Ext $u.Path) -}}
+{{- if in (slice ".mp4" ".webm") $ext -}}
+<video src="{{ $src }}" autoplay loop muted playsinline preload="auto" aria-label="{{ .Text }}"
+  {{- with .Title }} title="{{ . }}"{{ end }} style="max-width:100%;height:auto;display:block"></video>
+{{- else -}}
+{{- $attributes := merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy") -}}
+<img
+  {{- range $k, $v := $attributes -}}
+    {{- if $v -}}
+      {{- printf " %s=%q" $k $v | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}>
+{{- end -}}
+{{- /**/ -}}

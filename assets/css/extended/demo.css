@@ -1,0 +1,9 @@
+/* 글 안 웹 예제({{< demo >}}, layouts/shortcodes/demo.html)의 틀 · 글꼴.
+   예제는 shadow DOM 이라 글꼴을 변수로만 받음. 도구라 본문(명조)과 달리 고딕체 — 예제마다 이름이 달라 셋을 다 넣음(--btd · --lsd · --crd). */
+.demo-embed {
+  border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px;
+  --demo-font: 'Pretendard Variable', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --btd-font: var(--demo-font); --lsd-font: var(--demo-font); --crd-font: var(--demo-font);
+}
+/* 다크에서는 예제 판을 본문보다 살짝 밝게 */
+[data-theme="dark"] .demo-embed { background: rgba(255, 255, 255, .04); }

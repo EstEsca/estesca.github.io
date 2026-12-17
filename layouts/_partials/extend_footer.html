@@ -1,0 +1,24 @@
+{{- /* 헤딩 링크(목차 · # 앵커)로 넘어가면 그 헤딩 행을 한 번 반짝임. 모양은 skins/base.css 의 heading-flash.
+       PaperMod 는 앵커 클릭을 history.pushState 로 바꿔 :target 이 안 걸리므로 클래스로 함. 부드러운 스크롤이 멈춘 뒤 시작 */ -}}
+<script>
+(function () {
+  function flash(id) {
+    var h = document.getElementById(id);
+    if (!h || !/^H[2-6]$/.test(h.tagName)) return;
+    h.classList.remove("is-flash"); void h.offsetWidth; h.classList.add("is-flash");
+  }
+  function afterScroll(fn) {
+    var done = false, go = function () { if (!done) { done = true; fn(); } };
+    if ("onscrollend" in window) window.addEventListener("scrollend", go, { once: true });
+    setTimeout(go, "onscrollend" in window ? 1200 : 500);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = decodeURIComponent(a.getAttribute("href").slice(1));
+    afterScroll(function () { flash(id); });
+  });
+  document.addEventListener("animationend", function (e) { e.target.classList && e.target.classList.remove("is-flash"); });
+  if (location.hash) afterScroll(function () { flash(decodeURIComponent(location.hash.slice(1))); });
+})();
+</script>

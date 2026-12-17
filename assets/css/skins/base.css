@@ -14,15 +14,17 @@ body { font-family: var(--f-body); letter-spacing: var(--s-ls); word-break: keep
 .logo a { font-size: var(--s-site); font-family: var(--f-head); color: var(--secondary); }
 .menu a { font-size: var(--s-menu); }
 
-.post-title, .page-header h1, .post-content h1, .post-content h2, .post-content h3, .post-content h4 { font-family: var(--f-head); line-height: 1.35; }
+.post-title, .page-header h1, .post-content :is(h1, h2, h3, h4, h5, h6) { font-family: var(--f-head); line-height: 1.35; }
 .post-title { font-size: var(--s-h1); }
 .page-header h1 { font-size: var(--s-h1); }
 .post-meta { font-size: var(--s-meta); }
 .post-content { font-size: var(--s-body); line-height: var(--s-lh); }
 .post-content h2 { font-size: var(--s-h2); margin: 2.8em 0 .9em; padding-bottom: .35em; border-bottom: 1px solid var(--border); }
-.post-content h3 { font-size: calc(var(--s-body) * 1.12); margin: 2.2em 0 .5em; }
-.post-content h4 { font-size: var(--s-body); color: var(--secondary); margin: 1.6em 0 .4em; }
-.post-content h2 + h3 { margin-top: 1.2em; }
+/* 헤딩 위계: 아래로 갈수록 작아지고 · 가늘어지고 · 마지막(h5 · h6)만 회색. 색이 다시 밝아지는 층이 없게 */
+.post-content h3 { font-size: calc(var(--s-body) * 1.18); font-weight: 700; margin: 2.2em 0 .5em; }
+.post-content h4 { font-size: calc(var(--s-body) * 1.04); font-weight: 700; color: var(--primary); margin: 1.8em 0 .4em; }
+.post-content :is(h5, h6) { font-size: calc(var(--s-body) * .95); font-weight: 600; color: var(--secondary); margin: 1.5em 0 .3em; }
+.post-content h2 + h3, .post-content h3 + h4, .post-content h4 + :is(h5, h6) { margin-top: 1em; }
 .md-content p:not(:last-child), .md-content ul:not(:last-child), .md-content ol:not(:last-child),
 .md-content dl:not(:last-child), .md-content figure:not(:last-child) { margin-bottom: var(--s-gap); }
 .md-content a:not(.anchor) { color: var(--accent); }
@@ -52,3 +54,7 @@ body { font-family: var(--f-body); letter-spacing: var(--s-ls); word-break: keep
 
 details.toc, [data-theme="dark"] details.toc { background: none; border: 0; border-block: 1px solid var(--border); }
 .post-tags a, .paginav { background: none; }
+
+/* 헤딩 링크(목차 · 앵커)로 넘어오면 그 행 음영이 한 번 반짝임. 클래스는 _partials/extend_footer.html 이 붙임 */
+@keyframes heading-flash { 0%, 30% { background: color-mix(in srgb, var(--accent) 16%, transparent); } 100% { background: transparent; } }
+.post-content :is(h2, h3, h4, h5, h6).is-flash { animation: heading-flash 1.6s ease-out; }
